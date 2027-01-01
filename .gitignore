@@ -1,8 +1,0 @@
-node_modules/
-dist/
-_site/
-.DS_Store
-*.log
-# 导出的 PDF 默认不入库（若希望入库请删除下一行）
-*.pdf
-
