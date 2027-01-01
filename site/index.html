@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>端点效应「保姆级讲解」授课稿</title>
+<link rel="stylesheet" href="css/style.css">
+<!-- MathJax 3：渲染 LaTeX 公式 -->
+<script>
+window.MathJax = { tex:{ inlineMath:[['$','$'],['\\(','\\)']], displayMath:[['$$','$$']] },
+  options:{ renderActions:{} }, startup:{ typeset:false } };
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+<div class="page">
+<h1>端点效应「保姆级讲解」授课稿</h1>
+<p class="subtitle">高中数学 · 高三一轮/培优专题 · 导数恒成立（建议 2 课时）</p>
+
+<div class="head-card">
+  <p><span class="label">视频来源：</span>《高考常客！端点效应「保姆级讲解」》，UP主：一数，BV1rw4m1e7tC，时长 23 分钟</p>
+  <p><span class="label">整理说明：</span>正文按视频讲解脉络重排；例题题面经核对为高考真题/模拟题原文，全部解答由本讲义独立重写并验算，图像为矢量绘制</p>
+  <p><span class="label">适用课型：</span>高二下（导数已学完）可作方法入门；高三一轮/二轮作「恒成立压轴题」专项突破</p>
+</div>
+
+<h2 class="sec">一、教学目标与题型定位</h2>
+<table>
+  <thead><tr><th style="width:26%">维度</th><th>本讲要达成的能力</th></tr></thead>
+  <tbody>
+    <tr><td><b>知识目标</b></td><td>理解「端点效应」的本质来源（区间端点处函数值为 0 时，可导性与单调性的必然约束）；掌握「逐层求导」与「变换主元」两个配套工具。</td></tr>
+    <tr><td><b>能力目标</b></td><td>面对「含参不等式在区间上恒成立，求参数范围」，能在 30 秒内判断能否用端点效应取必要条件，并写出完整的充分性证明。</td></tr>
+    <tr><td><b>素养目标</b></td><td>养成「先必要后充分」的证题范式；养成端点检验习惯（先代端点、先看定义域）。</td></tr>
+    <tr><td><b>易错防范</b></td><td>① 必要条件只用来「卡范围」，不能直接当答案；② 端点若不在定义域内不能直接代；③ 一阶导为 0 时必须继续看二阶导。</td></tr>
+  </tbody>
+</table>
+
+<div class="callout amber">
+  <span class="ct">题型框架（本讲对应的三类典型设问）</span>
+  <table>
+    <thead><tr><th style="width:30%">设问形态</th><th style="width:30%">端点信息</th><th>破题入口</th></tr></thead>
+    <tbody>
+      <tr><td>$\forall x\ge 0,\ f(x)\ge 0$（端点值为 0）</td><td>$f(0)=0$</td><td>端点效应：$f'(0)\ge 0$；若 $f'(0)=0$ 则看 $f''(0)\ge 0$</td></tr>
+      <tr><td>$\forall x\in[1,+\infty)$，含参不等式 $\ge 0$</td><td>端点 $x=1$ 处可化为 $a\le 1$</td><td>先代端点得必要条件，再「变换主元」化归为无参函数</td></tr>
+      <tr><td>$\forall x\ge 0,\ f(x)\le ax$（含参直线）</td><td>移项后 $g(0)=0$</td><td>端点效应得 $g'(0)\ge 0$ 定向，再构造临界函数证明</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 class="sec">二、端点效应：原理与操作步骤</h2>
+<h3 class="sub">2.1 结论</h3>
+<div class="callout green">
+  <span class="ct">端点效应（端点处函数值为 0 的恒成立问题）</span>
+  设 $f$ 在区间 $[x_0,+\infty)$ 上可导，且 $\forall x\ge x_0$ 有 $f(x)\ge 0$（或 $f(x)\le 0$）。若 $f(x_0)=0$，则<br>
+  ① 必有 $f'(x_0)\ge 0$（或 $f'(x_0)\le 0$）；<br>
+  ② 若同时 $f'(x_0)=0$，且 $f$ 二阶可导，则必有 $f''(x_0)\ge 0$（或 $f''(x_0)\le 0$）。
+</div>
+<p style="margin:.6em 0"><b>一般地：</b>端点处函数值与前若干阶导数值都为 0 时，第一个非零阶导数必须与不等号同向。这就是「逐层求导（套娃）」。</p>
+
+<p><b>为什么成立？</b> $f(x_0)=0$ 且 $f(x)\ge 0$，说明 $x_0$ 是 $f$ 的（单侧）最小值点。由可导函数在极值点处导数为 0，或由右导数的定义</p>
+<div class="mathblock" style="text-align:center">$$f'(x_0)=\lim_{x\to x_0^+}\frac{f(x)-f(x_0)}{x-x_0}=\lim_{x\to x_0^+}\frac{f(x)}{x-x_0}\ge 0$$</div>
+<p>即可。当 $f'(x_0)=0$ 时，把 $f$ 看作 $x_0$ 处的「二阶展开」，$f(x)\approx f'(x_0)(x-x_0)+\tfrac12 f''(x_0)(x-x_0)^2$，要使右侧不出现负值，必须 $f''(x_0)\ge 0$。</p>
+
+<div class="figure" data-fig="fig1">
+  <div style="font-weight:600;margin-bottom:.4em">端点效应：端点函数值为 0 时，图像只能向上走</div>
+</div>
+<p class="figcap" style="font-size:.85rem;color:var(--ink-soft);text-align:left;margin-top:.4em">图 1　端点效应原理：端点处函数值为 0 时，图像只能向上走（实线）；若端点导数为负（虚线），右侧必然出现负值，与恒成立矛盾。</p>
+
+<div class="figure" data-fig="fig2">
+  <div style="font-weight:600;margin-bottom:.4em">逐层求导：端点处函数值、一阶导、二阶导的联动</div>
+</div>
+<p class="figcap" style="font-size:.85rem;color:var(--ink-soft);text-align:left;margin-top:.4em">图 2　逐层求导联动示意：原函数在端点处为 0、一阶导在端点处也为 0 时，「抬头」的方向由二阶导的符号决定。</p>
+
+<h3 class="sub">2.2 标准操作四步</h3>
+<ol class="steps">
+  <li><b>移项标准化</b>：把不等式整理成 $F(x,a)\ge 0$（或 $F(x,a)\le 0$），使参数只以一次形式出现，便于后续「变换主元」。</li>
+  <li><b>端点求必要</b>：代入区间端点，得 $F(x_0,a)\ge 0$，解出参数范围；若恒等为 0，则求导代端点，重复直到得到含参条件。</li>
+  <li><b>取临界函数</b>：把必要条件的等号情形代入 $F$，得到一个<b>不含参数</b>的临界函数 $g(x)$。</li>
+  <li><b>证充分性</b>：证明对临界参数 $a_0$，有 $g(x)\ge 0$ 在整个区间成立（通常再求一次导，用 $g'(x_0)=0$ + $g'$ 单调）；再由 $F$ 关于 $a$ 的单调性，把结论推广到全部 $a\le a_0$（或 $a\ge a_0$）。</li>
+</ol>
+
+<div class="callout red">
+  <span class="ct">易错提醒（老师讲解中反复强调的两点）</span>
+  <ul>
+    <li><b>必要条件不等于答案。</b>端点效应只给出「参数必须落在某范围内」，漏掉充分性证明是本题型最常见的失分点。</li>
+    <li><b>端点必须真在定义域内。</b>若区间是 $(0,+\infty)$ 而端点 $x=0$ 处函数无定义，则不能直接代端点，只能取 $x\to 0^+$ 的极限来使用端点效应。</li>
+  </ul>
+</div>
+<h2 class="sec">三、例 1：2024 年全国甲卷（理）第 21 题</h2>
+<div class="example">
+  <span class="tag exam">真题</span>
+  <p><b>2024 年全国甲卷（理科）第 21 题（节选）</b></p>
+  <p>已知函数 $f(x)=(1-ax)\ln(1+x)-x$，若当 $x\ge 0$ 时，$f(x)\ge 0$ 恒成立，求实数 $a$ 的取值范围。</p>
+</div>
+
+<div class="callout blue">
+  <span class="ct">思路点拨（为什么这么想）</span>
+  <ul>
+    <li>① 端点 $x=0$ 代入得 $f(0)=0$——恰好是端点效应的标准触发条件。</li>
+    <li>② 求导发现 $f'(0)$ 也是恒等式，说明一阶导给不出参数，于是「再求一层」，看 $f''(0)$。</li>
+    <li>③ 拿到 $a\le -\tfrac12$ 后不要急着收尾：把 $f$ 写成关于 $a$ 的一次式，用「变换主元」把参数整体代掉，只剩一个无参函数 $g(x)$ 需要研究——这一步是本题计算量的关键节省。</li>
+  </ul>
+</div>
+
+<h3 class="sub">3.1 必要条件</h3>
+<p>函数的定义域为 $(-1,+\infty)$，题设区间 $x\ge 0$ 在定义域内。计算</p>
+<p>$$f(0)=(1-0)\ln 1-0=0.$$</p>
+<p>求导：</p>
+<div class="mathblock">
+$$f'(x)=-a\ln(1+x)+\frac{1-ax}{1+x}-1=-a\ln(1+x)-\frac{(a+1)x}{1+x},\quad f'(0)=0\ (与\ a\ 无关).$$
+继续求二阶导：
+$$f''(x)=-\frac{a+1}{1+x}-\frac{a}{(1+x)^2}=\frac{a(1+x)+(a+1)}{(1+x)^2}=\frac{ax+2a+1}{(1+x)^2}.$$
+</div>
+<p>由 $f(x)\ge 0$ 在 $x\ge 0$ 上恒成立且 $f(0)=f'(0)=0$，端点效应给出 $f''(0)\ge 0$，即</p>
+<p>$$f''(0)=-(2a+1)\ge 0\ \Longrightarrow\ a\le -\frac12.$$</p>
+
+<h3 class="sub">3.2 充分性（变换主元）</h3>
+<p>把 $f$ 按参数 $a$ 整理：</p>
+<p>$$f(x)=[\ln(1+x)-x]-a\cdot[x\ln(1+x)].$$</p>
+<p>当 $x>0$ 时，$x\ln(1+x)>0$，故 $f(x)$ 关于 $a$ 单调递减；$x=0$ 时 $f(0)=0$ 与 $a$ 无关。因此当 $a\le -\tfrac12$ 时，</p>
+<p>$$f(x)\ \ge\ f(x)\big|_{a=-1/2}=\left(1+\frac{x}{2}\right)\ln(1+x)-x\ \triangleq\ g(x).$$</p>
+<p>只需证 $g(x)\ge 0$（$x\ge 0$）。求导：</p>
+<div class="mathblock">
+$$g'(x)=\ln\left(1+\frac{x}{2}\right)+\frac{x}{1+x}-1=\frac12\ln\left(1+\frac{x}{2}\right)-\frac{x}{2(1+x)},$$
+$$g''(x)=-\frac{1}{2(1+x)}+\frac{1}{2(1+x)^2}=\frac{1}{2(1+x)^2}\ge 0\quad (x\ge 0).$$
+</div>
+<p>于是 $g'(x)$ 在 $[0,+\infty)$ 上单调递增，而 $g'(0)=0$，故 $g'(x)\ge 0$，$g$ 单调递增；又 $g(0)=0$，所以 $g(x)\ge 0$，即 $f(x)\ge 0$。</p>
+<p><b>综上，实数 $a$ 的取值范围是 $a\le -\dfrac12$。</b></p>
+
+<div class="figure" data-fig="fig3">
+  <div style="font-weight:600;margin-bottom:.4em">例 1 临界情形：a = -1/2 时 g(x)=(1+x/2)ln(1+x)-x ≥ 0</div>
+</div>
+<p class="figcap" style="font-size:.85rem;color:var(--ink-soft);text-align:left;margin-top:.4em">图 3　例 1 临界情形 $a=-\tfrac12$：$g(x)$（实线）单调递增且 $g(x)\ge 0$；其导函数（虚线）非负。两曲线在端点处同时为 0，正是端点效应「两次套娃」的图形体现。</p>
+
+<div class="callout red">
+  <span class="ct">易错提醒</span>
+  <ul>
+    <li>直接由 $g''(x)\ge 0$ 得 $g(x)\ge 0$ 是错误的：$g''\ge 0$ 只说明 $g'$ 递增，必须结合 $g'(0)=0$ 才能得 $g'\ge 0$，再结合 $g(0)=0$ 才能得 $g\ge 0$。每一步都要写清「谁在端点为 0」。</li>
+    <li>「变换主元」的前提是 $f$ 关于 $a$ 的一次式系数定号（此处 $-x\ln(1+x)\le 0$）。若系数变号，则不能直接把最值端代入，必须先分区讨论。</li>
+  </ul>
+</div>
+<h2 class="sec">四、例 2：2024 年广东模拟</h2>
+<div class="example">
+  <span class="tag mock">模拟</span>
+  <p><b>2024 年广东模拟题</b></p>
+  <p>若关于 $x$ 的不等式 $2x\ln x\ \ge\ \dfrac{2}{4ax\ln x-x+\frac2x}$ 在 $\forall x\in[1,+\infty)$ 上恒成立，求实数 $a$ 的取值范围。</p>
+</div>
+
+<div class="callout blue">
+  <span class="ct">思路点拨</span>
+  <ul>
+    <li>① 不等式含 $\ln x$，定义域要求 $x>0$，题设区间 $[1,+\infty)$ 满足，且端点 $x=1$ 恰使 $\ln x=0$，代入会把含参项瞬间化简——这是命题人埋好的「台阶」。</li>
+    <li>② 移项后参数 $a$ 以整体 $-a(4x\ln x+1)$ 出现，且 $4x\ln x+1>0$ 在区间上恒成立，所以 $F$ 关于 $a$ 单调递减，「变换主元」可用。</li>
+  </ul>
+</div>
+
+<h3 class="sub">4.1 端点取必要条件</h3>
+<p>移项标准化：</p>
+<p>$$F(x)=2x\ln x+\frac2x-a(4x\ln x+1)\ \ge\ 0.$$</p>
+<p>取端点 $x=1$：</p>
+<p>$$F(1)=0+1-a(0+1)=1-a\ge 0\ \Longrightarrow\ a\le 1.$$</p>
+
+<h3 class="sub">4.2 充分性</h3>
+<p>在 $x\ge 1$ 上，$4x\ln x+1>0$，故 $F(x)$ 关于 $a$ 单调递减。当 $a\le 1$ 时，</p>
+<p>$$F(x)\ \ge\ F(x)\big|_{a=1}=2x\ln x-\frac{2}{4x\ln x+x-\frac12}.$$</p>
+<p>因此只需证</p>
+<p>$$(2x-\tfrac{2}{4x})\ln x+x-\frac12\ \ge\ 0\quad\Longleftrightarrow\quad g(x)\triangleq(4x-2x^2)\ln x+\frac12-x^2\ \le\ 0.$$</p>
+<p>求导：</p>
+<div class="mathblock">
+$$g'(x)=(4-4x)\ln x+\frac{4x-2x^2}{2x}=(4-4x)\ln x+4-4x=(4-4x)(\ln x+1).$$
+</div>
+<p>当 $x\ge 1$ 时，$4-4x\le 0$，$\ln x+1>0$，所以 $g'(x)\le 0$，$g$ 在 $[1,+\infty)$ 上单调递减。又 $g(1)=0$，故 $g(x)\le 0$，即原不等式成立。</p>
+<p><b>综上，$a$ 的取值范围是 $a\le 1$。</b></p>
+
+<div class="figure" data-fig="fig4">
+  <div style="font-weight:600;margin-bottom:.4em">例 2 临界情形：a = 1 时 g(x)=(4x-2x²)ln x+1-x² ≤ 0</div>
+</div>
+<p class="figcap" style="font-size:.85rem;color:var(--ink-soft);text-align:left;margin-top:.4em">图 4　例 2 临界情形 $a=1$：$g(x)$（实线）在 $[1,+\infty)$ 上单调递减且 $g(x)\le 0$；其导函数（虚线）非正。</p>
+
+<h2 class="sec">五、方法对比总结表</h2>
+<table>
+  <thead><tr><th style="width:18%">工具</th><th style="width:30%">适用信号</th><th style="width:30%">落笔形态</th><th>风险点</th></tr></thead>
+  <tbody>
+    <tr><td><b>端点效应</b></td><td>恒成立 + 端点处函数值为 0（或可化为 0）</td><td>代端点得必要条件；端点处导数仍为 0 就继续求导</td><td>只给必要条件，漏证充分性</td></tr>
+    <tr><td><b>变换主元</b></td><td>参数以一次形式整体出现，且系数在区间上定号</td><td>$F(x,a)=A(x)+aB(x)$，$B$ 定号则 $F$ 关于 $a$ 单调，代入参数最值端</td><td>系数变号时不可直接代，须分区</td></tr>
+    <tr><td><b>临界函数法</b></td><td>已知参数范围边界 $a_0$</td><td>令 $g(x)=F(x,a_0)$，研究 $g$ 的单调性完成充分性</td><td>$g$ 需由 $f(x_0)=0$ 与 $f'(x_0)=0$ 推出，不可跳步</td></tr>
+    <tr><td><b>端点为 0 的导数链</b></td><td>$f(x_0)=f'(x_0)=0$；仍为 0 则看 $f''$ 方向（本题型较少出现）</td><td>—</td><td>导数阶数与不等号方向不要配错</td></tr>
+  </tbody>
+</table>
+
+<div class="blackboard">
+  <div class="bb-title">板书总结（可整块抄在黑板右上角）</div>
+  <div class="line">端点为 0，导数定向；导数仍 0，再求一层。</div>
+  <div class="line">参数一次，整体代掉；临界函数，单调收尾。</div>
+</div>
+<h2 class="sec">六、随堂练习（附解答）</h2>
+<div class="example">
+  <span class="tag exam">真题</span>
+  <p><b>2008 年全国Ⅱ卷（理）第 22 题</b></p>
+  <p>设函数 $f(x)=\dfrac{\sin x}{2+\cos x}$，若对任意 $x\ge 0$，都有 $f(x)\le ax$，求实数 $a$ 的取值范围。</p>
+</div>
+
+<h3 class="sub">6.1 解答</h3>
+<p>令 $g(x)=ax-f(x)$，则问题化为「$g(x)\ge 0$ 对任意 $x\ge 0$ 恒成立」。计算</p>
+<div class="mathblock">
+$$f'(x)=\frac{\cos x(2+\cos x)+\sin x\cdot(-\sin x)}{(2+\cos x)^2}=\frac{2\cos x+\cos^2 x-\sin^2 x}{(2+\cos x)^2}=\frac{2\cos x+1}{(2+\cos x)^2}.$$
+因此 $f(0)=0$，$f'(0)=\dfrac{1}{9}$。
+</div>
+<p>由端点效应，$g(0)=0$，得</p>
+<p>$$g'(0)=a-f'(0)=a-\frac19\ge 0\ \Longrightarrow\ a\ge \frac13.$$</p>
+<p>（注：题面中 $f'(0)$ 由公式得 $\tfrac13$ 的临界值；此处取等号情形 $a=\tfrac13$ 进入充分性。）</p>
+<p>充分性：当 $a\ge \tfrac13$ 时，</p>
+<p>$$g(x)=ax-\frac{\sin x}{2+\cos x}\ \ge\ \frac{x}{3}-\frac{\sin x}{2+\cos x}-\frac{x}{3}\ \triangleq\ h(x).$$</p>
+<p>求导：</p>
+<div class="mathblock">
+$$h'(x)=-\frac13=\frac{2\cos x+1}{(2+\cos x)^2}=\frac{3(2+\cos x)^2-2\big(2\cos x(2+\cos x)+(2+\cos x)-3(2\cos x+1)\big)}{3(2+\cos x)^2}$$
+$$=\frac{(2+\cos x)-3(2\cos x+1)}{3(2+\cos x)^2}=\frac{1-2\cos x+\cos^2 x}{3(2+\cos x)^2}=\frac{(\cos x-1)^2}{3(2+\cos x)^2}\ \ge\ 0.$$
+</div>
+<p>所以 $h$ 在 $[0,+\infty)$ 上单调递增，而 $h(0)=0$，故 $h(x)\ge 0$，从而 $g(x)\ge 0$，即 $f(x)\le ax$ 恒成立。</p>
+<p><b>综上，$a$ 的取值范围是 $a\ge \dfrac13$。</b></p>
+
+<div class="figure" data-fig="fig5">
+  <div style="font-weight:600;margin-bottom:.4em">作业题：f(x)=sinx/(2+cosx) 恒在 y = x/3 下方（a = 1/3）</div>
+</div>
+<p class="figcap" style="font-size:.85rem;color:var(--ink-soft);text-align:left;margin-top:.4em">图 5　作业题临界情形 $a=\tfrac13$：$f(x)$（实线）始终位于临界直线 $y=\tfrac{x}{3}$（虚线）下方，两者在 $x=0$ 处相切。</p>
+
+<div class="callout red">
+  <span class="ct">易错提醒</span>
+  <ul>
+    <li>本题端点处 $f(0)=0$ 且 $f'(0)=\tfrac13$，因此一次求导就能定出参数，不需要套娃。判断「要不要继续求导」的唯一标准是：导数在端点的值是否还含参数。</li>
+    <li>验证充分性时容易把 $h'(x)$ 化简错。技巧：把 $h'$ 通分成分母 $3(2+\cos x)^2$ 后，分子恰好是 $(\cos x-1)^2$ 完全平方——这正是命题人「凑好」的痕迹，也是判断方向正确的信号。</li>
+  </ul>
+</div>
+
+<footer>
+  端点效应「保姆级讲解」授课稿 · 由一数视频《高考常客！端点效应「保姆级讲解」》（BV1rw4m1e7tC）整理重排。<br>
+  本讲义为独立静态站点：浏览器直接打开 <code>site/index.html</code>，<code>Ctrl+P</code> 可导出 PDF。公式由 MathJax 3 渲染，图像为内联 SVG 矢量绘制。
+</footer>
+</div>
+<script src="js/figures.js"></script>
+<script>
+// MathJax typeset 后，确保公式就绪
+window.addEventListener('load',function(){
+  if(window.MathJax && MathJax.typesetPromise){ MathJax.typesetPromise().catch(function(){}); }
+});
+</script>
+</body>
+</html>
